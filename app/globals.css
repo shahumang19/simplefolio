@@ -1,0 +1,291 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 13%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 13%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 222 32% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 32% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 217 33% 25%;
+    --input: 217 33% 25%;
+    --ring: 217 91% 70%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 13%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 13%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 222 32% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 32% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 217 33% 25%;
+    --input: 217 33% 25%;
+    --ring: 217 91% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+}
+
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+.animate-marquee {
+  animation: marquee var(--duration) linear infinite;
+}
+
+.animate-marquee-vertical {
+  animation: marquee-vertical var(--duration) linear infinite;
+}
+
+/* Handle the [animation-direction:reverse] utility class */
+.\[animation-direction\:reverse\] {
+  animation-direction: reverse !important;
+}
+
+/* Add this to your globals.css file */
+.custom-scrollbar-phthalo::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar-phthalo::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.35);
+  border-radius: 2px;
+}
+.custom-scrollbar-phthalo::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.6);
+  border-radius: 2px;
+}
+.custom-scrollbar-phthalo::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.8);
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+
+/* Fix slider colors */
+[data-radix-collection-item] {
+  background: #0f172a !important;
+}
+
+.slider-track,
+[role="slider"] ~ span {
+  background: #1e293b !important;
+}
+
+[role="slider"] {
+  background: #2563eb !important;
+  border: 2px solid #2563eb !important;
+}
+
+/* Fix autofill styling */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px #0f172a inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* For Firefox */
+input:-moz-autofill,
+input:-moz-autofill:hover,
+input:-moz-autofill:focus {
+  box-shadow: 0 0 0 30px #0f172a inset !important;
+  color: #ffffff !important;
+}
+
+/* Fix for very small screens - prevent white space */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+}
+
+/* Ensure full coverage on small screens */
+body {
+  min-height: 100vh;
+  background: #0f172a; /* navy fallback */
+}
+
+/* Constrain blobs on very small screens */
+@media (max-width: 444px) {
+  .animate-blob {
+    transform: scale(0.7);
+  }
+}
+
+/* Disable horizontal scroll completely */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+}
+
+body {
+  position: relative;
+}
+
+/* Also disable on the main app wrapper */
+#__next {
+  overflow-x: hidden;
+}
+
+/* Replace the old shimmer animation with this */
+@keyframes shimmer-continuous {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Admin login input fix */
+input[type="email"],
+input[type="password"] {
+  color: white !important;
+}
+
+input[type="email"]::placeholder,
+input[type="password"]::placeholder {
+  color: #71717a !important;
+}
+
+/* Fix Select dropdown styling */
+[role="listbox"],
+[data-radix-select-content] {
+  background-color: #0f172a !important;
+  border: 1px solid #1d4ed8 !important;
+}
+
+[role="option"],
+[data-radix-select-item] {
+  color: #e4e4e7 !important;
+  background-color: transparent !important;
+}
+
+[role="option"]:hover,
+[data-radix-select-item]:hover {
+  background-color: #1e293b !important;
+  color: white !important;
+}
+
+[data-radix-select-item][data-highlighted] {
+  background-color: #1e293b !important;
+  color: white !important;
+}
+
+/* Fix Recharts tooltip styling */
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
+
+.recharts-default-tooltip {
+  background-color: #0f172a !important;
+  border: 1px solid #1d4ed8 !important;
+  border-radius: 8px !important;
+}
+
+.recharts-tooltip-label,
+.recharts-tooltip-item {
+  color: #e4e4e7 !important;
+}
